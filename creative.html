@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haunted Night - Welcome</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Creepster', cursive;
+      
+    }
+
+    video {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(50%) sepia(50%) hue-rotate(180deg); /* Makes video more spooky */
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      color: #990000;
+      text-align: center;
+      top: 40%;
+      font-size: 2em;
+      text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #ff0000;
+      animation: flicker 2s infinite, intenseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes intenseGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #ff0000;
+        filter: brightness(1);
+      }
+      25% {
+        text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000, 0 0 45px #ff0000, 0 0 60px #ff0000;
+        filter: brightness(1.2);
+      }
+      50% {
+        text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000, 0 0 80px #ff0000;
+        filter: brightness(1.4);
+      }
+      75% {
+        text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000, 0 0 45px #ff0000, 0 0 60px #ff0000;
+        filter: brightness(1.2);
+      }
+    }
+
+    .cta-button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ff0000;
+      border: 2px solid #ff0000;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      margin-top: 20px;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      animation: flowGlow 3s ease-in-out infinite;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.4), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover::before {
+      left: 100%;
+    }
+
+    .cta-button:hover {
+      background: #ff0000;
+      color: black;
+      box-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+      transform: scale(1.05);
+    }
+
+    @keyframes flowGlow {
+      0%, 100% {
+        box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+        text-shadow: 0 0 5px #ff0000;
+      }
+      50% {
+        box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+      }
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .flying-bats {
+      position: fixed;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      background: url('bats.gif') repeat;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .main-nav {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      z-index: 100;
+    }
+
+    .main-nav .nav-button {
+      padding: 12px 25px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #ff0000;
+      text-decoration: none;
+      border: 2px solid #ff0000;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .main-nav .nav-button:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 20px #ff0000;
+      transform: scale(1.05);
+    }
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="flying-bats"></div>
+
+  <video height="100" autoplay muted loop>
+    <source src="./skull.mp4" type="video/mp4">
+  </video>
+
+  <div class="content">
+    <h1>Welcome to the Haunted Night</h1>
+    <a href="events.html" class="cta-button">Enter If You Dare</a>
+  </div>
+
+  <nav class="main-nav">
+    <a href="creative.html" class="nav-button">HOME</a>
+    <a href="events.html" class="nav-button">EVENTS</a>
+    <a href="gallery.html" class="nav-button">GALLERY</a>
+    <a href="contact.html" class="nav-button">RSVP</a>
+    <a href="Game.html" class="nav-button">GAMES</a>
+    <a href="Stories.html" class="nav-button">STORIES</a>
+  </nav>
+
+  <script>
+    // Jump scare after 10 seconds
+    setTimeout(() => {
+      const scream = new Audio('scream.mp3');
+      const jumpscare = document.createElement('img');
+      jumpscare.src = 'ghost.png';
+      jumpscare.style.position = 'fixed';
+      jumpscare.style.left = '50%';
+      jumpscare.style.top = '50%';
+      jumpscare.style.transform = 'translate(-50%, -50%)';
+      jumpscare.style.zIndex = '999';
+      document.body.appendChild(jumpscare);
+      scream.play();
+      setTimeout(() => jumpscare.remove(), 1000);
+    }, 10000);
+
+    // Play ghost laugh on button hover
+    document.querySelector('.cta-button').addEventListener('mouseover', () => {
+      const laugh = new Audio('laugh.mp3');
+      laugh.play();
+    });
+
+  </script>
+</body>
+</html>

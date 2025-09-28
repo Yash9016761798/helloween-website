@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haunted Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: url('fog.gif');
+            height: 100%;
+            
+        }
+        video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover; /* ensures the video covers the whole background */
+            z-index: -1; /* send video behind content */
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .countdown {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .story {
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: justify;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 1px solid #ff0000;
+            margin: 10px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./skullcandle.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <nav>
+            <a href="creative.html" class="nav-button">HOME</a>
+            <a href="gallery.html" class="nav-button">GALLERY</a>
+            <a href="contact.html" class="nav-button">RSVP</a>
+            <a href="Game.html" class="nav-button">GAMES</a>
+            <a href="Stories.html" class="nav-button">STORIES</a>
+        </nav>
+        
+        <div class="countdown" id="countdown">
+            Time until Halloween: Loading...
+        </div>
+
+        <div class="story">
+            <h2>The Legend of Haunted Manor</h2>
+            <p>On this hallowed ground, where shadows dance and whispers echo through ancient halls, 
+            lies a tale darker than the blackest night. Every Halloween, as the veil between worlds grows thin, 
+            the spirits of the Haunted Manor awaken...</p>
+            
+            <p>Join us for a night of terror and excitement, featuring:</p>
+            <ul>
+                <li>Haunted House Tours</li>
+                <li>Midnight Séance</li>
+                <li>Ghost Stories by the Fire</li>
+                <li>Halloween Costume Contest</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const halloween = new Date('October 31, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = halloween - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = 
+                `Time until Halloween: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

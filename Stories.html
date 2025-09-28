@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Stories - Chamber of Horrors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(30%) sepia(50%) hue-rotate(180deg);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 3px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-family: 'Nosifer', 'Creepster', cursive;
+            font-size: 4em;
+            margin: 0;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: pulse 2s infinite;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #ccc;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 2px solid #ff0000;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .stories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .story-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #660000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .category-card h3 {
+            color: #ff0000;
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .category-card p {
+            color: #ccc;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .story-count {
+            background: #ff0000;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* Story Reader Modal */
+        .story-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .story-content {
+            position: relative;
+            background: rgba(0, 0, 0, 0.9);
+            margin: 2% auto;
+            padding: 40px;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            animation: modalSlideIn 0.5s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #ff0000;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: #fff;
+            text-shadow: 0 0 15px #ff0000;
+            transform: scale(1.2);
+        }
+
+        .story-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #660000;
+            padding-bottom: 20px;
+        }
+
+        .story-title {
+            font-family: 'Nosifer', 'Creepster', cursive;
+            font-size: 2.5em;
+            color: #ff0000;
+            text-shadow: 0 0 15px #ff0000;
+            margin-bottom: 10px;
+        }
+
+        .story-meta {
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        .story-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #ddd;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .story-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #660000;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .control-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .story-progress {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #660000;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ff6666);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            color: #ff0000;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Interactive Elements */
+        .interactive-element {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px dashed #ff0000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-element:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff6666;
+            transform: scale(1.02);
+        }
+
+        .interactive-element h4 {
+            color: #ff0000;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .choice-buttons {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .choice-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: #ff0000;
+            border: 2px solid #660000;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Creepster', cursive;
+            font-size: 1.1em;
+        }
+
+        .choice-btn:hover {
+            background: #ff0000;
+            color: #000;
+            border-color: #ff0000;
+            transform: scale(1.02);
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 100;
+        }
+
+        .audio-btn {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 0, 0, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+            50% { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .story-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .story-content {
+                width: 95%;
+                margin: 5% auto;
+                padding: 20px;
+            }
+            
+            .story-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./fog.mp4" type="video/mp4">
+    </video>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="header">
+        <h1>📚 Horror Stories</h1>
+        <p>Enter the realm of terror and discover spine-chilling tales...</p>
+        
+        <div class="nav-buttons">
+            <a href="creative.html" class="nav-button">🏠 HOME</a>
+            <a href="events.html" class="nav-button">📅 EVENTS</a>
+            <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
+            <a href="contact.html" class="nav-button">📞 RSVP</a>
+            <a href="Game.html" class="nav-button">🎮 GAMES</a>
+        </div>
+    </div>
+
+    <div class="stories-container">
+        <div class="story-categories">
+            <div class="category-card" onclick="openStory('classic')">
+                <h3>👻 Classic Tales</h3>
+                <p>Timeless horror stories that have haunted generations</p>
+                <div class="story-count">5 Stories</div>
+            </div>
+            
+            <div class="category-card" onclick="openStory('modern')">
+                <h3>🏚️ Modern Horror</h3>
+                <p>Contemporary spine-chilling tales from today's masters</p>
+                <div class="story-count">4 Stories</div>
+            </div>
+            
+            <div class="category-card" onclick="openStory('interactive')">
+                <h3>🎮 Interactive</h3>
+                <p>Choose your own adventure horror stories</p>
+                <div class="story-count">3 Stories</div>
+            </div>
+            
+            <div class="category-card" onclick="openStory('user')">
+                <h3>✍️ User Stories</h3>
+                <p>Horror tales submitted by our community</p>
+                <div class="story-count">8 Stories</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Reader Modal -->
+    <div id="storyModal" class="story-modal">
+        <div class="story-content">
+            <span class="close" onclick="closeStory()">&times;</span>
+            <div class="story-header">
+                <h2 class="story-title" id="storyTitle">Story Title</h2>
+                <div class="story-meta" id="storyMeta">Author • Category • Reading Time</div>
+            </div>
+            
+            <div class="story-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0% Complete</div>
+            </div>
+            
+            <div class="story-text" id="storyText">
+                Story content will appear here...
+            </div>
+            
+            <div class="story-controls">
+                <button class="control-btn" id="prevBtn" onclick="previousStory()">← Previous</button>
+                <button class="control-btn" id="nextBtn" onclick="nextStory()">Next →</button>
+                <button class="control-btn" id="audioBtn" onclick="toggleAudio()">🔊 Audio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-btn" onclick="playAmbientSound()">🎵 Ambient</button>
+        <button class="audio-btn" onclick="playThunder()">⚡ Thunder</button>
+        <button class="audio-btn" onclick="playWind()">🌬️ Wind</button>
+        <button class="audio-btn" onclick="stopAllAudio()">🔇 Stop</button>
+    </div>
+
+    <script>
+        // Story Data
+        const stories = {
+            classic: [
+                {
+                    title: "The Haunted Mansion",
+                    author: "Edgar Allan Poe",
+                    category: "Classic Tales",
+                    readingTime: "8 min",
+                    content: `The old mansion stood silent and foreboding against the stormy sky. Its windows, like dark eyes, seemed to watch every movement in the village below. The locals whispered of strange occurrences within its walls - lights that flickered without flame, voices that spoke of long-dead residents, and doors that opened and closed of their own accord.
+
+As I approached the massive oak door, the wind howled through the trees like the wailing of lost souls. The brass knocker, shaped like a demon's face, seemed to leer at me with malicious intent. I raised my hand to knock, but before I could make contact, the door creaked open with an otherworldly groan.
+
+Inside, the air was thick with the scent of decay and something else - something that made my skin crawl. Dust motes danced in the pale moonlight that filtered through the broken shutters. The floorboards creaked beneath my feet as I stepped into the grand foyer, each sound echoing through the empty halls like the footsteps of the damned.
+
+Suddenly, I heard it - a whisper so faint it might have been my imagination. "Welcome home," it said, in a voice that seemed to come from everywhere and nowhere at once. I turned to flee, but the door had closed behind me, sealing me in with whatever horrors awaited in the darkness above.`,
+                    interactive: false
+                },
+                {
+                    title: "The Midnight Visitor",
+                    author: "H.P. Lovecraft",
+                    category: "Classic Tales",
+                    readingTime: "12 min",
+                    content: `The clock struck midnight as I sat alone in my study, surrounded by ancient tomes and forbidden knowledge. The candle's flame danced erratically, casting shadows that seemed to move with a life of their own. I had been studying the Necronomicon for hours, and my mind felt heavy with the weight of cosmic horrors beyond human comprehension.
+
+A knock at the door shattered the silence. Three sharp raps that seemed to echo through the very foundation of the house. I knew no living soul would visit at such an hour, yet something compelled me to answer.
+
+The figure that stood on my doorstep was tall and gaunt, wrapped in a cloak that seemed to absorb the moonlight. Its face was hidden in shadow, but I could feel its eyes upon me - eyes that held the wisdom of ages and the madness of the void.
+
+"Come," it said in a voice like the wind through ancient tombs. "The stars are right, and the time has come for you to witness what lies beyond the veil of reality."
+
+I should have refused. I should have slammed the door and barred it against whatever nightmare stood before me. But the visitor's words held a power that transcended mere speech, and I found myself following it into the night, toward a destiny that would change everything I thought I knew about the universe.`,
+                    interactive: false
+                }
+            ],
+            modern: [
+                {
+                    title: "The Last Text Message",
+                    author: "Sarah Mitchell",
+                    category: "Modern Horror",
+                    readingTime: "6 min",
+                    content: `My phone buzzed at 3:17 AM. The screen lit up with a message from my best friend Jessica, who had been missing for three days. The text read simply: "Help me. I'm in the basement."
+
+I stared at the message, my heart pounding. The police had searched everywhere, including the basement of her house. They had found nothing. But the message was definitely from her number, and it had been sent just moments ago.
+
+I called her immediately, but it went straight to voicemail. The message was her voice, but something was wrong with it - it sounded hollow, like it was coming from a great distance. "You have reached Jessica. I can't come to the phone right now because I'm... I'm not here anymore. But if you're listening to this, please don't come looking for me. It's too late for me, but maybe not for you."
+
+I drove to her house, my hands shaking on the steering wheel. The front door was unlocked, and the house was silent except for the sound of my own breathing. I made my way to the basement door, which was slightly ajar. A cold draft emanated from the darkness below.
+
+As I descended the stairs, my phone buzzed again. Another message from Jessica: "Turn back. Please. It's not me anymore." But it was too late. I had already seen what was waiting for me at the bottom of the stairs, and I knew that whatever had taken Jessica was now reaching for me too.`,
+                    interactive: false
+                }
+            ],
+            interactive: [
+                {
+                    title: "The Choice",
+                    author: "Interactive Horror",
+                    category: "Interactive",
+                    readingTime: "10 min",
+                    content: `You find yourself in a dark forest at midnight. The full moon casts eerie shadows through the twisted branches above. You hear two sounds in the distance: the howling of wolves to your left, and the sound of a crying child to your right. You must choose which direction to go.`,
+                    interactive: true,
+                    choices: [
+                        {
+                            text: "Follow the wolf howls",
+                            consequence: "You discover a pack of werewolves feasting on the remains of a previous traveler. They turn to face you with glowing red eyes.",
+                            nextContent: "The alpha wolf steps forward, its massive form silhouetted against the moon. 'You chose poorly, human,' it growls in a voice that sounds almost human. 'But perhaps we can make a deal...'"
+                        },
+                        {
+                            text: "Follow the crying child",
+                            consequence: "You find a small child sitting alone in a clearing, but as you approach, you realize it's not a child at all.",
+                            nextContent: "The 'child' looks up at you with eyes that are too old, too knowing. Its smile reveals teeth that are far too sharp. 'I've been waiting for you,' it says in a voice that chills your blood. 'Now we can play together forever.'"
+                        }
+                    ]
+                }
+            ],
+            user: [
+                {
+                    title: "The Elevator",
+                    author: "Anonymous",
+                    category: "User Stories",
+                    readingTime: "5 min",
+                    content: `I work the night shift at a 20-story office building. Most nights, I'm alone except for the security guard who does his rounds every two hours. Last Tuesday, I was working late on the 15th floor when I heard the elevator ding.
+
+The elevator doors opened, but no one got out. I looked up from my computer to see the empty elevator car, its lights flickering ominously. The doors stayed open for exactly 13 seconds before closing again.
+
+I thought nothing of it until it happened again. And again. Every hour, on the hour, the elevator would arrive at my floor, open its doors, and wait. I started to notice something else - each time it came, the floor indicator showed a different number. 13, 7, 2, 19, 4... but never 15, the floor I was on.
+
+On the third night, I decided to investigate. I stepped into the elevator and pressed the button for the lobby. The doors closed, but instead of going down, the elevator began to rise. The floor indicator climbed higher and higher: 16, 17, 18, 19, 20... then it kept going. 21, 22, 23...
+
+I pressed the emergency stop button, but nothing happened. The elevator continued its impossible ascent into floors that shouldn't exist. That's when I heard the knocking. Soft at first, then growing louder. Coming from inside the elevator walls.
+
+I'm still in here. The elevator stopped at floor 47, and the doors won't open. The knocking has become pounding, and I can hear something breathing on the other side of the wall. I don't think I'm going to make it to morning.`,
+                    interactive: false
+                }
+            ]
+        };
+
+        let currentCategory = '';
+        let currentStoryIndex = 0;
+        let currentStories = [];
+        let isAudioPlaying = false;
+        let audioElements = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupAudioControls();
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Open story category
+        function openStory(category) {
+            currentCategory = category;
+            currentStories = stories[category];
+            currentStoryIndex = 0;
+            showStory();
+        }
+
+        // Show current story
+        function showStory() {
+            if (currentStories.length === 0) return;
+            
+            const story = currentStories[currentStoryIndex];
+            document.getElementById('storyTitle').textContent = story.title;
+            document.getElementById('storyMeta').textContent = `${story.author} • ${story.category} • ${story.readingTime}`;
+            
+            let content = story.content;
+            
+            if (story.interactive && story.choices) {
+                content += '<div class="interactive-element"><h4>Make Your Choice:</h4><div class="choice-buttons">';
+                story.choices.forEach((choice, index) => {
+                    content += `<button class="choice-btn" onclick="makeChoice(${index})">${choice.text}</button>`;
+                });
+                content += '</div></div>';
+            }
+            
+            document.getElementById('storyText').innerHTML = content;
+            document.getElementById('storyModal').style.display = 'block';
+            
+            // Update progress
+            updateProgress();
+            
+            // Play ambient sound
+            playAmbientSound();
+        }
+
+        // Make choice in interactive story
+        function makeChoice(choiceIndex) {
+            const story = currentStories[currentStoryIndex];
+            const choice = story.choices[choiceIndex];
+            
+            // Show consequence
+            let consequenceHtml = `<div class="interactive-element"><h4>Consequence:</h4><p>${choice.consequence}</p></div>`;
+            if (choice.nextContent) {
+                consequenceHtml += `<div class="interactive-element"><h4>What happens next:</h4><p>${choice.nextContent}</p></div>`;
+            }
+            
+            document.getElementById('storyText').innerHTML += consequenceHtml;
+            
+            // Disable choice buttons
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            });
+        }
+
+        // Close story
+        function closeStory() {
+            document.getElementById('storyModal').style.display = 'none';
+            stopAllAudio();
+        }
+
+        // Previous story
+        function previousStory() {
+            if (currentStoryIndex > 0) {
+                currentStoryIndex--;
+                showStory();
+            }
+        }
+
+        // Next story
+        function nextStory() {
+            if (currentStoryIndex < currentStories.length - 1) {
+                currentStoryIndex++;
+                showStory();
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const progress = ((currentStoryIndex + 1) / currentStories.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '% Complete';
+        }
+
+        // Audio controls
+        function setupAudioControls() {
+            // Create audio elements
+            audioElements.ambient = new Audio('ambient.mp3');
+            audioElements.thunder = new Audio('thunder.mp3');
+            audioElements.wind = new Audio('wind.mp3');
+            
+            // Set properties
+            Object.values(audioElements).forEach(audio => {
+                audio.loop = true;
+                audio.volume = 0.3;
+            });
+        }
+
+        function playAmbientSound() {
+            stopAllAudio();
+            audioElements.ambient.play().catch(() => {});
+            isAudioPlaying = true;
+        }
+
+        function playThunder() {
+            stopAllAudio();
+            audioElements.thunder.play().catch(() => {});
+            isAudioPlaying = true;
+        }
+
+        function playWind() {
+            stopAllAudio();
+            audioElements.wind.play().catch(() => {});
+            isAudioPlaying = true;
+        }
+
+        function stopAllAudio() {
+            Object.values(audioElements).forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            isAudioPlaying = false;
+        }
+
+        function toggleAudio() {
+            if (isAudioPlaying) {
+                stopAllAudio();
+            } else {
+                playAmbientSound();
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('storyModal').style.display === 'block') {
+                switch(e.key) {
+                    case 'Escape':
+                        closeStory();
+                        break;
+                    case 'ArrowLeft':
+                        previousStory();
+                        break;
+                    case 'ArrowRight':
+                        nextStory();
+                        break;
+                    case ' ':
+                        e.preventDefault();
+                        toggleAudio();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

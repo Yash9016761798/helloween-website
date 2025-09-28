@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP to Horror</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 20px;
+            background-image: url('fog.gif');
+            height: 100%;
+            
+        }
+        video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover; /* ensures the video covers the whole background */
+            z-index: -1; /* send video behind content */
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #800000;
+        }
+
+        .submit-btn {
+            padding: 15px 30px;
+            background: #000;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 1px solid #ff0000;
+            margin: 10px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+        }
+
+        /* Add these new styles */
+        .footer-container {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid #ff0000;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            color: #ff0000;
+        }
+
+        .contact-info, .enquiry-box {
+            padding: 20px;
+            border: 1px solid #660000;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .contact-info h3, .enquiry-box h3 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #ff0000;
+        }
+
+        .quick-enquiry {
+            display: grid;
+            gap: 10px;
+        }
+
+        .quick-enquiry input, .quick-enquiry textarea, .quick-enquiry select {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #660000;
+            padding: 8px;
+            color: #ff0000;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #ff0000;
+            margin-right: 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./horrorpumkin.mp4" type="video/mp4">
+    </video>
+    <nav>
+        <a href="creative.html" class="nav-button">HOME</a>
+        <a href="events.html" class="nav-button">EVENTS</a>
+        <a href="gallery.html" class="nav-button">GALLERY</a>
+        <a href="Game.html" class="nav-button">GAMES</a>
+        <a href="Stories.html" class="nav-button">STORIES</a>
+    </nav>
+
+    <div class="form-container">
+        <h2>RSVP for the Haunted Night</h2>
+        <form id="haunted-form">
+            <div class="form-group">
+                <input type="text" placeholder="Your Soul's Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Dark Email Address" required>
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Share Your Darkest Fears..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit to Darkness</button>
+        </form>
+    </div>
+
+    <div class="footer-container">
+        <div class="contact-info">
+            <h3>Contact The Dark Realm</h3>
+            <p><i>🏰</i> 666 Haunted Manor Drive</p>
+            <p><i>📞</i> +1 (666) 999-0000</p>
+            <p><i>📧</i> darkness@hauntednight.com</p>
+            <p><i>⏰</i> Open: Dusk till Dawn</p>
+            
+            <div class="social-links">
+                <h4>Follow Us in the Shadows</h4>
+                <a href="#">👻 Instagram</a>
+                <a href="#">💀 Twitter</a>
+                <a href="#">🦇 Facebook</a>
+            </div>
+        </div>
+
+        <div class="enquiry-box">
+            <h3>Quick Enquiry</h3>
+            <form class="quick-enquiry">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <select aria-label="Enquiry Type" title="Select type of enquiry">
+                    <option value="">Select Enquiry Type</option>
+                    <option value="ticket">Ticket Information</option>
+                    <option value="group">Group Bookings</option>
+                    <option value="special">Special Requests</option>
+                    <option value="other">Other Dark Matters</option>
+                </select>
+                <textarea placeholder="Your Message..." rows="3" required></textarea>
+                <button type="submit" class="submit-btn">Send to the Void</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('haunted-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const laugh = new Audio('evil-laugh.mp3');
+            laugh.play();
+            alert('Your soul has been registered... Muhahaha!');
+        });
+        
+        document.querySelector('.quick-enquiry').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const whisper = new Audio('whisper.mp3');
+            whisper.play();
+            alert('Your message has been sent to the spirit realm... We shall respond soon.');
+        });
+    </script>
+</body>
+</html>

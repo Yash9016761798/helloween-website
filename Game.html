@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Games - Chamber of Horrors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(50%) sepia(50%) hue-rotate(180deg);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 3px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 4em;
+            margin: 0;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: pulse 2s infinite;
+        }
+
+        .header p {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #ccc;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 2px solid #ff0000;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #660000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .game-card h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 2em;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .game-card p {
+            color: #ccc;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .game-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .game-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.1);
+        }
+
+        /* Game Modal Styles */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .game-content {
+            position: relative;
+            background: rgba(0, 0, 0, 0.9);
+            margin: 5% auto;
+            padding: 30px;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            animation: modalSlideIn 0.5s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #ff0000;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: #fff;
+            text-shadow: 0 0 15px #ff0000;
+            transform: scale(1.2);
+        }
+
+        .haunted-scene {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(45deg, #1a1a1a, #2d2d2d, #1a1a1a);
+            border-radius: 15px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 2px solid #660000;
+        }
+
+        .ghost {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: float 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .ghost.hidden {
+            opacity: 0.4;
+        }
+
+        .decoy {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 0, 0, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .decoy:hover {
+            background: rgba(255, 0, 0, 0.6);
+            transform: scale(1.1);
+        }
+
+        .game-stats, .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.2em;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #660000;
+        }
+
+        .question {
+            color: #ff0000;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #660000;
+        }
+
+        .answers {
+            display: grid;
+            gap: 15px;
+        }
+
+        .answer-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: #ff0000;
+            border: 2px solid #660000;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Creepster', cursive;
+            font-size: 1.1em;
+        }
+
+        .answer-btn:hover {
+            background: #ff0000;
+            color: #000;
+            border-color: #ff0000;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+            50% { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .game-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+            
+            .haunted-scene {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./fog.mp4" type="video/mp4">
+    </video>
+
+    <div class="header">
+        <h1>🎮 Horror Games</h1>
+        <p>Enter the realm of terror and test your courage...</p>
+        
+        <div class="nav-buttons">
+            <a href="creative.html" class="nav-button">🏠 HOME</a>
+            <a href="events.html" class="nav-button">📅 EVENTS</a>
+            <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
+            <a href="contact.html" class="nav-button">📞 RSVP</a>
+            <a href="Stories.html" class="nav-button">📚 STORIES</a>
+        </div>
+    </div>
+
+    <div class="games-container">
+        <div class="game-card" onclick="startFindGhostGame()">
+            <h3>👻 Find the Ghost</h3>
+            <p>Can you spot the hidden ghost in this haunted scene? Click on the floating white ghost while avoiding the red decoys. You have 30 seconds to score as many points as possible!</p>
+            <button class="game-btn">Play Now</button>
+        </div>
+        
+        <div class="game-card" onclick="startHorrorQuiz()">
+            <h3>🧠 Horror Quiz</h3>
+            <p>Test your horror movie knowledge with our challenging quiz! Answer 5 questions about classic horror films and see if you're a true horror enthusiast.</p>
+            <button class="game-btn">Start Quiz</button>
+        </div>
+        
+        <div class="game-card" onclick="startEscapeRoom()">
+            <h3>🚪 Escape Room</h3>
+            <p>Solve puzzles to escape the haunted mansion! Use your wits to find clues, solve riddles, and make your way out before the spirits catch you...</p>
+            <button class="game-btn">Enter Room</button>
+        </div>
+    </div>
+
+    <!-- Find Ghost Game Modal -->
+    <div id="findGhostModal" class="game-modal">
+        <div class="game-content">
+            <span class="close" onclick="closeGame()">&times;</span>
+            <h3>👻 Find the Ghost</h3>
+            <div class="game-area" id="ghostGameArea">
+                <div class="haunted-scene">
+                    <div class="ghost hidden" id="hiddenGhost"></div>
+                    <div class="decoy" onclick="wrongClick()"></div>
+                    <div class="decoy" onclick="wrongClick()"></div>
+                    <div class="decoy" onclick="wrongClick()"></div>
+                </div>
+            </div>
+            <div class="game-stats">
+                <p>Time: <span id="gameTime">30</span>s</p>
+                <p>Score: <span id="gameScore">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Horror Quiz Modal -->
+    <div id="quizModal" class="game-modal">
+        <div class="game-content">
+            <span class="close" onclick="closeGame()">&times;</span>
+            <h3>🧠 Horror Quiz</h3>
+            <div class="quiz-area" id="quizArea">
+                <div class="question" id="question"></div>
+                <div class="answers" id="answers"></div>
+                <div class="quiz-stats">
+                    <p>Question: <span id="currentQ">1</span>/5</p>
+                    <p>Score: <span id="quizScore">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game Variables
+        let gameTimer;
+        let gameScore = 0;
+        let quizScore = 0;
+        let currentQuestion = 0;
+        let timeLeft = 30;
+
+        // Horror Quiz Questions
+        const quizQuestions = [
+            {
+                question: "What is the name of the killer in 'Halloween'?",
+                answers: ["Jason", "Freddy", "Michael Myers", "Leatherface"],
+                correct: 2
+            },
+            {
+                question: "Which movie features a possessed doll named Chucky?",
+                answers: ["Child's Play", "Annabelle", "The Conjuring", "Poltergeist"],
+                correct: 0
+            },
+            {
+                question: "What is the name of the hotel in 'The Shining'?",
+                answers: ["Bates Motel", "Overlook Hotel", "Hotel California", "The Stanley"],
+                correct: 1
+            },
+            {
+                question: "Which creature is featured in 'The Exorcist'?",
+                answers: ["Vampire", "Zombie", "Demon", "Ghost"],
+                correct: 2
+            },
+            {
+                question: "What is the main weapon in 'Friday the 13th'?",
+                answers: ["Chainsaw", "Machete", "Knife", "Axe"],
+                correct: 1
+            }
+        ];
+
+        // Game Functions
+        function startFindGhostGame() {
+            document.getElementById('findGhostModal').style.display = 'block';
+            resetGhostGame();
+            startGhostTimer();
+        }
+
+        function startHorrorQuiz() {
+            document.getElementById('quizModal').style.display = 'block';
+            resetQuiz();
+            showQuestion();
+        }
+
+        function startEscapeRoom() {
+            alert('🚪 Escape Room coming soon! Solve puzzles to escape the haunted mansion!');
+        }
+
+        function closeGame() {
+            document.getElementById('findGhostModal').style.display = 'none';
+            document.getElementById('quizModal').style.display = 'none';
+            clearInterval(gameTimer);
+        }
+
+        // Find Ghost Game
+        function resetGhostGame() {
+            gameScore = 0;
+            timeLeft = 30;
+            document.getElementById('gameScore').textContent = gameScore;
+            document.getElementById('gameTime').textContent = timeLeft;
+            
+            const ghost = document.getElementById('hiddenGhost');
+            const decoys = document.querySelectorAll('.decoy');
+            
+            // Randomly position ghost
+            ghost.style.left = Math.random() * 80 + 10 + '%';
+            ghost.style.top = Math.random() * 80 + 10 + '%';
+            ghost.classList.remove('hidden');
+            ghost.onclick = foundGhost;
+            
+            // Randomly position decoys
+            decoys.forEach(decoy => {
+                decoy.style.left = Math.random() * 80 + 10 + '%';
+                decoy.style.top = Math.random() * 80 + 10 + '%';
+            });
+        }
+
+        function startGhostTimer() {
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('gameTime').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimer);
+                    alert('Time\'s up! Final Score: ' + gameScore);
+                    closeGame();
+                }
+            }, 1000);
+        }
+
+        function foundGhost() {
+            gameScore += 10;
+            document.getElementById('gameScore').textContent = gameScore;
+            
+            // Play success sound
+            const success = new Audio('success.mp3');
+            success.play().catch(() => {}); // Ignore if file doesn't exist
+            
+            // Move ghost to new position
+            const ghost = document.getElementById('hiddenGhost');
+            ghost.style.left = Math.random() * 80 + 10 + '%';
+            ghost.style.top = Math.random() * 80 + 10 + '%';
+            
+            // Add visual feedback
+            ghost.style.background = '#00ff00';
+            ghost.style.boxShadow = '0 0 30px #00ff00';
+            setTimeout(() => {
+                ghost.style.background = 'rgba(255, 255, 255, 0.9)';
+                ghost.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.5)';
+            }, 300);
+        }
+
+        function wrongClick() {
+            gameScore = Math.max(0, gameScore - 5);
+            document.getElementById('gameScore').textContent = gameScore;
+            
+            // Play error sound
+            const error = new Audio('error.mp3');
+            error.play().catch(() => {}); // Ignore if file doesn't exist
+            
+            // Visual feedback
+            event.target.style.background = '#ff0000';
+            event.target.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                event.target.style.background = 'rgba(255, 0, 0, 0.4)';
+                event.target.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Horror Quiz Game
+        function resetQuiz() {
+            quizScore = 0;
+            currentQuestion = 0;
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('question').textContent = question.question;
+            
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.onclick = () => selectAnswer(index);
+                answersDiv.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                quizScore += 20;
+                // Play success sound
+                const success = new Audio('success.mp3');
+                success.play().catch(() => {});
+            } else {
+                // Play error sound
+                const error = new Audio('error.mp3');
+                error.play().catch(() => {});
+            }
+            
+            document.getElementById('quizScore').textContent = quizScore;
+            
+            // Show correct answer
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, index) => {
+                if (index === question.correct) {
+                    btn.style.background = '#00ff00';
+                    btn.style.color = '#000';
+                    btn.style.borderColor = '#00ff00';
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.style.background = '#ff0000';
+                    btn.style.color = '#fff';
+                    btn.style.borderColor = '#ff0000';
+                }
+                btn.disabled = true;
+            });
+            
+            // Move to next question after delay
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizQuestions.length) {
+                    document.getElementById('currentQ').textContent = currentQuestion + 1;
+                    showQuestion();
+                } else {
+                    // Quiz finished
+                    const percentage = Math.round((quizScore / (quizQuestions.length * 20)) * 100);
+                    let message = `Quiz Complete!\nFinal Score: ${quizScore}/${quizQuestions.length * 20} (${percentage}%)`;
+                    
+                    if (percentage >= 80) {
+                        message += '\n\n🎉 Excellent! You\'re a true horror master!';
+                    } else if (percentage >= 60) {
+                        message += '\n\n👍 Good job! You know your horror!';
+                    } else {
+                        message += '\n\n👻 Better luck next time! Watch more horror movies!';
+                    }
+                    
+                    alert(message);
+                    closeGame();
+                }
+            }, 2000);
+        }
+
+        // Add some ambient sound effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Play background ambient sound if available
+            const ambient = new Audio('ambient.mp3');
+            ambient.loop = true;
+            ambient.volume = 0.3;
+            ambient.play().catch(() => {}); // Ignore if file doesn't exist
+        });
+    </script>
+</body>
+</html>
