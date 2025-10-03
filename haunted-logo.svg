@@ -1,0 +1,28 @@
+<svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Haunted Night</title>
+  <desc id="desc">A spooky logo with a crescent moon and dripping text</desc>
+  <defs>
+    <linearGradient id="blood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff3333"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ff0000" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+  <rect width="220" height="60" fill="none"/>
+  <g transform="translate(8,6)">
+    <path d="M34 6c8 0 14 6 14 14s-6 14-14 14c-3 0-6-1-8-3 3 1 6 0 8-2 5-4 5-12 0-16-2-2-5-3-8-2 2-2 5-3 8-3z" fill="#cfd8dc"/>
+    <circle cx="36" cy="22" r="2" fill="#90a4ae"/>
+  </g>
+  <g filter="url(#glow)">
+    <text x="70" y="28" font-family="Creepster, DraculitoS_, cursive" font-size="20" fill="url(#blood)">Haunted</text>
+    <text x="70" y="48" font-family="Creepster, DraculitoS_, cursive" font-size="16" fill="url(#blood)">Night</text>
+  </g>
+  <g fill="url(#blood)">
+    <path d="M90 50c2 6-4 8-4 0z"/>
+    <path d="M110 52c1 5-4 6-3 0z"/>
+    <path d="M128 49c2 7-5 8-4 0z"/>
+  </g>
+</svg>
+
