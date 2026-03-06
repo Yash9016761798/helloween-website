@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Escape Room - Haunted Mansion</title>
+    <link rel="stylesheet" href="css/horror-enhancements.css">
+    <link rel="stylesheet" href="css/escape-room.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <h1>Loading Haunted Mansion...</h1>
+            <div class="loading-bar">
+                <div id="loading-progress" class="loading-progress"></div>
+            </div>
+            <p id="loading-text">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="game-container" style="display: none;">
+        <!-- Three.js Canvas (created dynamically) -->
+        <div id="canvas-container"></div>
+
+        <!-- HUD Overlay -->
+        <div id="hud-overlay" class="hud-overlay">
+            <!-- Top Left: Objective -->
+            <div class="hud-objective">
+                <h3>Objective</h3>
+                <p id="objective-text">Find a way to escape</p>
+            </div>
+
+            <!-- Top Right: Username -->
+            <div class="hud-username">
+                <span id="username-display"></span>
+            </div>
+
+            <!-- Bottom Left: Interaction Prompt -->
+            <div id="interaction-prompt" class="interaction-prompt" style="display: none;">
+                <span id="interaction-text">Press E to interact</span>
+            </div>
+
+            <!-- Bottom Right: Inventory -->
+            <div class="hud-inventory">
+                <div id="inventory-icon" class="inventory-icon">
+                    🎒 <span id="inventory-count">0</span>
+                </div>
+                <div id="inventory-preview" class="inventory-preview" style="display: none;">
+                    <!-- Inventory items will be populated here -->
+                </div>
+            </div>
+
+            <!-- Center: Notifications -->
+            <div id="notification-container" class="notification-container"></div>
+        </div>
+
+        <!-- Pause Menu (hidden by default) -->
+        <div id="pause-menu" class="pause-menu" style="display: none;">
+            <div class="menu-content">
+                <h2>Paused</h2>
+                <button id="resume-btn" class="menu-button">Resume</button>
+                <button id="settings-btn" class="menu-button">Settings</button>
+                <button id="exit-btn" class="menu-button">Exit to Menu</button>
+            </div>
+        </div>
+
+        <!-- Main Menu (shown initially) -->
+        <div id="main-menu" class="main-menu">
+            <div class="menu-content">
+                <h1>Horror Escape Room</h1>
+                <h2>The Haunted Mansion</h2>
+                <button id="new-game-btn" class="menu-button">New Game</button>
+                <button id="continue-btn" class="menu-button">Continue</button>
+                <button id="settings-menu-btn" class="menu-button">Settings</button>
+                <button id="exit-menu-btn" class="menu-button">Exit</button>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settings-menu" class="settings-menu" style="display: none;">
+            <div class="menu-content">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label for="master-volume">Master Volume</label>
+                    <input type="range" id="master-volume" min="0" max="100" value="70">
+                    <span id="master-volume-value">70%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="effects-volume">Effects Volume</label>
+                    <input type="range" id="effects-volume" min="0" max="100" value="80">
+                    <span id="effects-volume-value">80%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="ambient-volume">Ambient Volume</label>
+                    <input type="range" id="ambient-volume" min="0" max="100" value="40">
+                    <span id="ambient-volume-value">40%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="graphics-quality">Graphics Quality</label>
+                    <select id="graphics-quality">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button id="settings-back-btn" class="menu-button">Back</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="game-over-screen" style="display: none;">
+            <div class="menu-content">
+                <h1>GAME OVER</h1>
+                <p>The entity has claimed another victim...</p>
+                <button id="restart-btn" class="menu-button">Try Again</button>
+                <button id="game-over-exit-btn" class="menu-button">Exit</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="victory-screen" style="display: none;">
+            <div class="menu-content">
+                <h1>YOU ESCAPED!</h1>
+                <p id="completion-time">Time: 00:00</p>
+                <p id="scare-points-earned">Scare Points Earned: 0</p>
+                <button id="victory-exit-btn" class="menu-button">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script type="module" src="js/escape-room/main.js"></script>
+</body>
+</html>

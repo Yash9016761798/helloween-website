@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Horror Comic Palette */
+    --background: 220 25% 6%;
+    --foreground: 45 20% 90%;
+
+    --card: 220 30% 8%;
+    --card-foreground: 45 20% 90%;
+
+    --popover: 220 30% 8%;
+    --popover-foreground: 45 20% 90%;
+
+    --primary: 15 80% 50%;
+    --primary-foreground: 45 20% 95%;
+
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 45 20% 90%;
+
+    --muted: 220 25% 12%;
+    --muted-foreground: 220 15% 55%;
+
+    --accent: 0 70% 45%;
+    --accent-foreground: 45 20% 95%;
+
+    --destructive: 0 84% 40%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 220 25% 18%;
+    --input: 220 25% 18%;
+    --ring: 15 80% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom Horror Tokens */
+    --candle-glow: 30 90% 55%;
+    --blood-red: 0 75% 35%;
+    --midnight: 220 40% 8%;
+    --ghost-white: 220 15% 85%;
+    --shadow-black: 220 30% 4%;
+    
+    /* Gradients */
+    --gradient-vignette: radial-gradient(ellipse at center, transparent 0%, hsl(var(--shadow-black)) 100%);
+    --gradient-horror: linear-gradient(180deg, hsl(var(--midnight)) 0%, hsl(var(--shadow-black)) 100%);
+    --gradient-blood: linear-gradient(180deg, hsl(var(--blood-red)) 0%, hsl(var(--shadow-black)) 100%);
+    
+    /* Typography */
+    --font-title: 'Creepster', cursive;
+    --font-narration: 'Crimson Text', serif;
+    --font-dialogue: 'Special Elite', monospace;
+
+    /* Shadows */
+    --shadow-panel: 0 4px 20px -4px hsl(0 0% 0% / 0.8), inset 0 0 60px -20px hsl(var(--blood-red) / 0.1);
+    --shadow-glow: 0 0 40px hsl(var(--candle-glow) / 0.3);
+    --shadow-blood: 0 0 30px hsl(var(--blood-red) / 0.4);
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 45 20% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-narration);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-title);
+  }
+}
+
+@layer components {
+  .comic-panel {
+    @apply relative overflow-hidden rounded-sm;
+    border: 3px solid hsl(var(--shadow-black));
+    box-shadow: var(--shadow-panel);
+  }
+
+  .comic-panel::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: var(--gradient-vignette);
+  }
+
+  .narration-box {
+    @apply px-4 py-2 text-sm;
+    background: linear-gradient(135deg, hsl(45 30% 85%) 0%, hsl(40 25% 75%) 100%);
+    color: hsl(220 30% 15%);
+    font-family: var(--font-narration);
+    font-style: italic;
+    border: 2px solid hsl(35 30% 40%);
+    box-shadow: 2px 2px 0 hsl(var(--shadow-black));
+  }
+
+  .dialogue-bubble {
+    @apply px-4 py-3 rounded-2xl relative;
+    background: hsl(0 0% 98%);
+    color: hsl(220 30% 10%);
+    font-family: var(--font-dialogue);
+    font-size: 0.875rem;
+    border: 2px solid hsl(220 20% 20%);
+    box-shadow: 2px 2px 0 hsl(var(--shadow-black));
+  }
+
+  .dialogue-bubble::after {
+    content: '';
+    @apply absolute -bottom-3 left-6 w-4 h-4;
+    background: hsl(0 0% 98%);
+    border-right: 2px solid hsl(220 20% 20%);
+    border-bottom: 2px solid hsl(220 20% 20%);
+    transform: rotate(45deg);
+  }
+
+  .letter-text {
+    @apply px-5 py-4;
+    background: linear-gradient(180deg, hsl(35 40% 75%) 0%, hsl(30 35% 65%) 100%);
+    color: hsl(0 30% 20%);
+    font-family: var(--font-narration);
+    font-style: italic;
+    border: none;
+    box-shadow: inset 0 0 30px hsl(30 40% 40% / 0.3);
+    filter: sepia(0.2);
+  }
+
+  .sfx-text {
+    font-family: var(--font-title);
+    color: hsl(var(--accent));
+    text-shadow: 
+      2px 2px 0 hsl(var(--shadow-black)),
+      -1px -1px 0 hsl(var(--shadow-black)),
+      4px 4px 10px hsl(var(--blood-red) / 0.5);
+    letter-spacing: 0.1em;
+  }
+
+  .page-title {
+    font-family: var(--font-title);
+    color: hsl(var(--accent));
+    text-shadow: 
+      0 0 20px hsl(var(--blood-red) / 0.6),
+      0 0 40px hsl(var(--blood-red) / 0.4);
+    letter-spacing: 0.15em;
+  }
+
+  .candle-flicker {
+    animation: flicker 3s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.85; filter: brightness(0.9); }
+    75% { opacity: 0.95; filter: brightness(1.1); }
+  }
+
+  .blood-drip {
+    animation: drip 4s ease-in-out infinite;
+  }
+
+  @keyframes drip {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  .ghost-fade {
+    animation: ghostFade 6s ease-in-out infinite;
+  }
+
+  @keyframes ghostFade {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--shadow-black));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--blood-red));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}

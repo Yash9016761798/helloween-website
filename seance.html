@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Séance Room - Haunted Night</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/horror-enhancements.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(20%) sepia(70%) hue-rotate(180deg);
+        }
+
+        .seance-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        .seance-header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .seance-title {
+            font-family: 'Nosifer', 'Creepster', cursive;
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: flicker 2s infinite;
+        }
+
+        .room-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .room-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #660000;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .room-card:hover::before {
+            left: 100%;
+        }
+
+        .room-card:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        .room-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .room-name {
+            color: #ff0000;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .room-description {
+            color: #ccc;
+            font-size: 1.1em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .room-participants {
+            color: #ff6666;
+            font-size: 0.9em;
+        }
+
+        /* Séance Room Interface */
+        .seance-room {
+            display: none;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            gap: 20px;
+        }
+
+        .room-header {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-info h3 {
+            margin: 0;
+            color: #ff0000;
+            font-size: 1.5em;
+        }
+
+        .room-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: #000;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .seance-board {
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ouija-board {
+            background: linear-gradient(45deg, #2d1810, #1a0f08);
+            border: 3px solid #8b4513;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .ouija-alphabet {
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .ouija-letter {
+            aspect-ratio: 1;
+            background: rgba(139, 69, 19, 0.3);
+            border: 1px solid #8b4513;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ouija-letter:hover,
+        .ouija-letter.active {
+            background: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 10px #d4af37;
+            transform: scale(1.1);
+        }
+
+        .ouija-numbers {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .ouija-number {
+            width: 25px;
+            height: 25px;
+            background: rgba(139, 69, 19, 0.3);
+            border: 1px solid #8b4513;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ouija-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ouija-yes-no {
+            display: flex;
+            gap: 20px;
+        }
+
+        .ouija-yes,
+        .ouija-no,
+        .ouija-goodbye {
+            padding: 8px 16px;
+            background: rgba(139, 69, 19, 0.3);
+            border: 2px solid #8b4513;
+            border-radius: 20px;
+            color: #d4af37;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ouija-yes:hover,
+        .ouija-no:hover,
+        .ouija-goodbye:hover {
+            background: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 10px #d4af37;
+        }
+
+        .planchette {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #d4af37, #b8860b);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            border: 2px solid #8b4513;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            transition: all 0.5s ease;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .participants-list {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #660000;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .participant {
+            display: inline-block;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 2px;
+            font-size: 0.9em;
+        }
+
+        .messages-container {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #660000;
+            border-radius: 10px;
+            padding: 15px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            max-height: 400px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            animation: messageAppear 0.5s ease-out;
+        }
+
+        .message.user {
+            background: rgba(0, 100, 200, 0.2);
+            border-left: 4px solid #0066cc;
+            margin-left: 20px;
+        }
+
+        .message.spirit {
+            background: rgba(255, 0, 0, 0.2);
+            border-left: 4px solid #ff0000;
+            margin-right: 20px;
+        }
+
+        .message.system {
+            background: rgba(100, 100, 100, 0.2);
+            border-left: 4px solid #666;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .message.echo {
+            background: rgba(255, 255, 0, 0.1);
+            border-left: 4px solid #ffaa00;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .message.user .message-sender {
+            color: #66ccff;
+        }
+
+        .message.spirit .message-sender {
+            color: #ff6666;
+        }
+
+        .message.system .message-sender {
+            color: #999;
+        }
+
+        .message.echo .message-sender {
+            color: #cc9900;
+        }
+
+        .message-time {
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        .message-text {
+            color: #ddd;
+            line-height: 1.4;
+        }
+
+        .typing-indicator {
+            display: none;
+            color: #ff6666;
+            font-style: italic;
+            padding: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            font-size: 1.1em;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .send-btn {
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            box-shadow: 0 0 15px #ff0000;
+            transform: scale(1.05);
+        }
+
+        /* Candles */
+        .candles {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .candle {
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to bottom, #8b4513, #654321);
+            border-radius: 10px 10px 5px 5px;
+            position: relative;
+        }
+
+        .flame {
+            width: 12px;
+            height: 15px;
+            background: radial-gradient(circle, #ffaa00, #ff6600);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -8px;
+            left: 4px;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 2px solid #ff0000;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        @keyframes flicker {
+            0% { transform: rotate(-2deg) scale(1); }
+            100% { transform: rotate(2deg) scale(1.1); }
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .seance-title {
+                font-size: 2em;
+            }
+            
+            .seance-board {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            
+            .ouija-board {
+                order: 2;
+                margin-top: 20px;
+            }
+            
+            .chat-area {
+                order: 1;
+            }
+            
+            .room-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./fog.mp4" type="video/mp4">
+    </video>
+
+    <div class="seance-container">
+        <!-- Navigation -->
+        <nav class="nav-buttons">
+            <a href="creative.html" class="nav-button">🏠 HOME</a>
+            <a href="events.html" class="nav-button">📅 EVENTS</a>
+            <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
+            <a href="Game.html" class="nav-button">🎮 GAMES</a>
+            <a href="Stories.html" class="nav-button">📚 STORIES</a>
+            <a href="audio-dramas.html" class="nav-button">🎧 AUDIO</a>
+            <a href="achievements.html" class="nav-button">🏆 ACHIEVEMENTS</a>
+            <a href="profile.html" class="nav-button">👤 PROFILE</a>
+        </nav>
+
+        <!-- Room Selection Screen -->
+        <div id="roomSelection" class="room-selection-screen">
+            <div class="seance-header">
+                <h1 class="seance-title">🔮 Virtual Séance Rooms</h1>
+                <p>Choose your chamber and commune with the spirits beyond...</p>
+            </div>
+
+            <div class="room-selection">
+                <div class="room-card" onclick="joinRoom('victorian-manor')">
+                    <div class="room-icon">🏚️</div>
+                    <div class="room-name">Victorian Manor</div>
+                    <div class="room-description">
+                        A grand Victorian mansion where the spirits of former residents still roam the halls. 
+                        The Lady in White and the Butler await your questions.
+                    </div>
+                    <div class="room-participants">
+                        <span id="victorian-participants">0</span> participants
+                    </div>
+                </div>
+
+                <div class="room-card" onclick="joinRoom('ancient-crypt')">
+                    <div class="room-icon">⚰️</div>
+                    <div class="room-name">Ancient Crypt</div>
+                    <div class="room-description">
+                        Deep beneath an old cemetery lies this stone chamber. 
+                        Ancient spirits and forgotten souls gather here to share their wisdom.
+                    </div>
+                    <div class="room-participants">
+                        <span id="crypt-participants">0</span> participants
+                    </div>
+                </div>
+
+                <div class="room-card" onclick="joinRoom('witch-cottage')">
+                    <div class="room-icon">🧙‍♀️</div>
+                    <div class="room-name">Witch's Cottage</div>
+                    <div class="room-description">
+                        A cozy cottage deep in the dark woods where a powerful witch once lived. 
+                        Her spirit still brews potions and casts spells from beyond.
+                    </div>
+                    <div class="room-participants">
+                        <span id="witch-participants">0</span> participants
+                    </div>
+                </div>
+
+                <div class="room-card" onclick="joinRoom('haunted-asylum')">
+                    <div class="room-icon">🏥</div>
+                    <div class="room-name">Haunted Asylum</div>
+                    <div class="room-description">
+                        The abandoned Blackwood Asylum where troubled souls still wander. 
+                        Doctors, patients, and nurses from a darker time await contact.
+                    </div>
+                    <div class="room-participants">
+                        <span id="asylum-participants">0</span> participants
+                    </div>
+                </div>
+
+                <div class="room-card" onclick="joinRoom('pirate-ship')">
+                    <div class="room-icon">🏴‍☠️</div>
+                    <div class="room-name">Ghost Ship</div>
+                    <div class="room-description">
+                        Aboard the cursed vessel "The Crimson Revenge" where pirate spirits 
+                        still search for their lost treasure and tell tales of the high seas.
+                    </div>
+                    <div class="room-participants">
+                        <span id="pirate-participants">0</span> participants
+                    </div>
+                </div>
+
+                <div class="room-card" onclick="joinRoom('medieval-castle')">
+                    <div class="room-icon">🏰</div>
+                    <div class="room-name">Medieval Castle</div>
+                    <div class="room-description">
+                        In the great hall of Castle Ravenshollow, knights, nobles, and servants 
+                        from centuries past gather to share stories of honor and betrayal.
+                    </div>
+                    <div class="room-participants">
+                        <span id="castle-participants">0</span> participants
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Séance Room Interface -->
+        <div id="seanceRoom" class="seance-room">
+            <div class="room-header">
+                <div class="room-info">
+                    <h3 id="currentRoomName">Séance Room</h3>
+                    <div id="connectionStatus">Connecting to the spirit realm...</div>
+                </div>
+                <div class="room-controls">
+                    <button class="control-btn" onclick="toggleAudio()">🔊 Audio</button>
+                    <button class="control-btn" onclick="saveConversation()">💾 Save</button>
+                    <button class="control-btn" onclick="leaveRoom()">🚪 Leave</button>
+                </div>
+            </div>
+
+            <div class="seance-board">
+                <!-- Candles -->
+                <div class="candles">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                </div>
+
+                <!-- Ouija Board -->
+                <div class="ouija-board">
+                    <div class="ouija-alphabet" id="ouijaAlphabet">
+                        <!-- Letters will be generated by JavaScript -->
+                    </div>
+                    <div class="ouija-numbers" id="ouijaNumbers">
+                        <!-- Numbers will be generated by JavaScript -->
+                    </div>
+                    <div class="ouija-controls">
+                        <div class="ouija-yes-no">
+                            <div class="ouija-yes">YES</div>
+                            <div class="ouija-no">NO</div>
+                        </div>
+                        <div class="ouija-goodbye">GOODBYE</div>
+                    </div>
+                    <div class="planchette" id="planchette"></div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="participants-list" id="participantsList">
+                        <strong>Participants:</strong>
+                        <!-- Participants will be populated by JavaScript -->
+                    </div>
+
+                    <div class="messages-container" id="messagesContainer">
+                        <div class="message spirit">
+                            <div class="message-header">
+                                <span class="message-sender">Spirit Guide</span>
+                                <span class="message-time">Now</span>
+                            </div>
+                            <div class="message-text">
+                                Welcome to the séance room. The spirits are gathering... 
+                                Ask your questions and they shall answer.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="typing-indicator" id="typingIndicator">
+                        A spirit is communicating...
+                    </div>
+
+                    <div class="input-area">
+                        <input type="text" 
+                               id="messageInput" 
+                               class="message-input" 
+                               placeholder="Ask the spirits a question..."
+                               maxlength="500">
+                        <button class="send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/core/achievements.js"></script>
+    <script src="js/core/profile.js"></script>
+    <script src="js/seance/seance-room.js"></script>
+    <script>
+        // Initialize séance page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSeancePage();
+        });
+
+        // Handle Enter key in message input
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

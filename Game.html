@@ -347,6 +347,9 @@
             <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
             <a href="contact.html" class="nav-button">📞 RSVP</a>
             <a href="Stories.html" class="nav-button">📚 STORIES</a>
+            <a href="seance.html" class="nav-button">🔮 SÉANCE</a>
+            <a href="audio-dramas.html" class="nav-button">🎧 AUDIO</a>
+            <a href="achievements.html" class="nav-button">🏆 ACHIEVEMENTS</a>
         </div>
     </div>
 
@@ -354,19 +357,19 @@
         <div class="game-card" onclick="startFindGhostGame()">
             <h3>👻 Find the Ghost</h3>
             <p>Can you spot the hidden ghost in this haunted scene? Click on the floating white ghost while avoiding the red decoys. You have 30 seconds to score as many points as possible!</p>
-            <button class="game-btn">Play Now</button>
+            <button class="game-btn" onclick="event.stopPropagation(); startFindGhostGame();">Play Now</button>
         </div>
         
         <div class="game-card" onclick="startHorrorQuiz()">
             <h3>🧠 Horror Quiz</h3>
             <p>Test your horror movie knowledge with our challenging quiz! Answer 5 questions about classic horror films and see if you're a true horror enthusiast.</p>
-            <button class="game-btn">Start Quiz</button>
+            <button class="game-btn" onclick="event.stopPropagation(); startHorrorQuiz();">Start Quiz</button>
         </div>
         
-        <div class="game-card" onclick="startEscapeRoom()">
+        <div class="game-card" onclick="window.location.href = 'escape-room.html'">
             <h3>🚪 Escape Room</h3>
             <p>Solve puzzles to escape the haunted mansion! Use your wits to find clues, solve riddles, and make your way out before the spirits catch you...</p>
-            <button class="game-btn">Enter Room</button>
+            <button class="game-btn" onclick="window.location.href = 'escape-room.html'">Enter Room</button>
         </div>
     </div>
 
@@ -378,9 +381,9 @@
             <div class="game-area" id="ghostGameArea">
                 <div class="haunted-scene">
                     <div class="ghost hidden" id="hiddenGhost"></div>
-                    <div class="decoy" onclick="wrongClick()"></div>
-                    <div class="decoy" onclick="wrongClick()"></div>
-                    <div class="decoy" onclick="wrongClick()"></div>
+                    <div class="decoy" onclick="wrongClick(event)"></div>
+                    <div class="decoy" onclick="wrongClick(event)"></div>
+                    <div class="decoy" onclick="wrongClick(event)"></div>
                 </div>
             </div>
             <div class="game-stats">
@@ -457,7 +460,7 @@
         }
 
         function startEscapeRoom() {
-            alert('🚪 Escape Room coming soon! Solve puzzles to escape the haunted mansion!');
+            window.location.href = 'escape-room.html';
         }
 
         function closeGame() {
@@ -524,7 +527,7 @@
             }, 300);
         }
 
-        function wrongClick() {
+        function wrongClick(e) {
             gameScore = Math.max(0, gameScore - 5);
             document.getElementById('gameScore').textContent = gameScore;
             
@@ -533,11 +536,13 @@
             error.play().catch(() => {}); // Ignore if file doesn't exist
             
             // Visual feedback
-            event.target.style.background = '#ff0000';
-            event.target.style.transform = 'scale(1.2)';
+            const target = e?.target;
+            if (!target) return;
+            target.style.background = '#ff0000';
+            target.style.transform = 'scale(1.2)';
             setTimeout(() => {
-                event.target.style.background = 'rgba(255, 0, 0, 0.4)';
-                event.target.style.transform = 'scale(1)';
+                target.style.background = 'rgba(255, 0, 0, 0.4)';
+                target.style.transform = 'scale(1)';
             }, 200);
         }
 

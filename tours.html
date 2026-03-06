@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Virtual Tours - Haunted Night</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/horror-enhancements.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(30%) sepia(50%) hue-rotate(180deg);
+        }
+
+        .tours-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tours-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .tours-title {
+            font-family: 'Nosifer', 'Creepster', cursive;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: pulse 2s infinite;
+        }
+
+        .tours-subtitle {
+            font-size: 1.3em;
+            margin: 20px 0;
+            color: #ccc;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .location-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #660000;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .location-card:hover::before {
+            left: 100%;
+        }
+
+        .location-card:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transform: scale(1.03);
+        }
+
+        .location-preview {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #660000;
+        }
+
+        .location-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(30%) brightness(70%);
+            transition: all 0.3s ease;
+        }
+
+        .location-card:hover .location-preview img {
+            filter: sepia(0%) brightness(100%);
+            transform: scale(1.05);
+        }
+
+        .location-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            text-shadow: 0 0 20px #ff0000;
+            opacity: 0.8;
+        }
+
+        .location-info {
+            text-align: center;
+        }
+
+        .location-name {
+            color: #ff0000;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .location-description {
+            color: #ccc;
+            font-size: 1.1em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .location-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .stat-item {
+            color: #ff6666;
+        }
+
+        .tour-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .tour-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .tour-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Virtual Tour Viewer */
+        .tour-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+        }
+
+        .tour-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10001;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ff0000;
+        }
+
+        .tour-info h3 {
+            margin: 0;
+            color: #ff0000;
+            font-size: 1.5em;
+        }
+
+        .tour-progress {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: #000;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Creepster', cursive;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .panorama-viewer {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panorama-canvas {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        .panorama-canvas:active {
+            cursor: grabbing;
+        }
+
+        .hotspots-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff0000, #cc0000);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.3s ease;
+            animation: hotspotPulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: #fff;
+            text-shadow: 0 0 5px #000;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        @keyframes hotspotPulse {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+                transform: scale(1.1);
+            }
+        }
+
+        .hotspot-tooltip {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #ff0000;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #ff0000;
+            font-size: 0.9em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .hotspot:hover .hotspot-tooltip {
+            opacity: 1;
+        }
+
+        .hotspot-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            z-index: 10002;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+        }
+
+        .hotspot-modal h4 {
+            color: #ff0000;
+            margin-top: 0;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .hotspot-modal p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #ff0000;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #ff0000;
+            transform: scale(1.2);
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #000;
+            color: #ff0000;
+            text-decoration: none;
+            border: 2px solid #ff0000;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+            50% { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+        }
+
+        .tour-progress-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ffaa00;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            z-index: 2;
+            animation: progressPulse 2s infinite;
+        }
+
+        .tour-progress-indicator.completed {
+            background: #00ff00;
+        }
+
+        @keyframes progressPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .enhanced-hotspot {
+            position: relative;
+            overflow: visible;
+        }
+
+        .enhanced-hotspot::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid #ff0000;
+            border-radius: 50%;
+            animation: hotspotEnhanced 3s infinite;
+            opacity: 0;
+        }
+
+        @keyframes hotspotEnhanced {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .weather-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #87CEEB;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid #87CEEB;
+            z-index: 10001;
+        }
+
+        .lighting-indicator {
+            position: absolute;
+            top: 15px;
+            left: 150px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffff00;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid #ffff00;
+            z-index: 10001;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .tours-title {
+                font-size: 2.5em;
+            }
+            
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tour-controls {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .control-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .weather-indicator,
+            .lighting-indicator {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 5px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./fog.mp4" type="video/mp4">
+    </video>
+
+    <div class="tours-container">
+        <!-- Navigation -->
+        <nav class="nav-buttons">
+            <a href="creative.html" class="nav-button">🏠 HOME</a>
+            <a href="events.html" class="nav-button">📅 EVENTS</a>
+            <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
+            <a href="Game.html" class="nav-button">🎮 GAMES</a>
+            <a href="Stories.html" class="nav-button">📚 STORIES</a>
+            <a href="seance.html" class="nav-button">🔮 SÉANCE</a>
+            <a href="audio-dramas.html" class="nav-button">🎧 AUDIO</a>
+            <a href="achievements.html" class="nav-button">🏆 ACHIEVEMENTS</a>
+            <a href="profile.html" class="nav-button">👤 PROFILE</a>
+        </nav>
+
+        <!-- Tours Header -->
+        <div class="tours-header">
+            <h1 class="tours-title">🗺️ Virtual Tours</h1>
+            <p class="tours-subtitle">Explore 8 haunted locations in immersive 360° detail with dynamic weather and lighting</p>
+            <div style="margin-top: 15px; color: #ccc; font-size: 0.9em;">
+                ✨ Enhanced with: Interactive Hotspots • Weather Effects • Dynamic Lighting • Supernatural Events
+            </div>
+        </div>
+
+        <!-- Locations Grid -->
+        <div class="locations-grid" id="locationsGrid">
+            <div class="location-card" onclick="startTour('abandoned-mansion')">
+                <div class="location-preview">
+                    <div class="location-icon">🏚️</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Abandoned Mansion</div>
+                    <div class="location-description">
+                        A once-grand Victorian mansion now left to decay. Explore the grand staircase, 
+                        ballroom, and mysterious locked rooms where shadows move on their own.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 12 Hotspots</span>
+                        <span class="stat-item">⏱️ 15 min</span>
+                        <span class="stat-item">🎯 5 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('haunted-cemetery')">
+                <div class="location-preview">
+                    <div class="location-icon">⚰️</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Moonlit Cemetery</div>
+                    <div class="location-description">
+                        Walk among ancient tombstones under the pale moonlight. Discover the stories 
+                        of those who rest here and witness supernatural phenomena.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 8 Hotspots</span>
+                        <span class="stat-item">⏱️ 10 min</span>
+                        <span class="stat-item">🎯 3 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('dark-forest')">
+                <div class="location-preview">
+                    <div class="location-icon">🌲</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Whispering Woods</div>
+                    <div class="location-description">
+                        Deep in the forest where sunlight never reaches, ancient trees hold dark secrets. 
+                        Follow the twisted paths and listen to the whispers in the wind.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 10 Hotspots</span>
+                        <span class="stat-item">⏱️ 12 min</span>
+                        <span class="stat-item">🎯 4 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('old-church')">
+                <div class="location-preview">
+                    <div class="location-icon">⛪</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Abandoned Chapel</div>
+                    <div class="location-description">
+                        A once-sacred place now fallen to ruin. Explore the altar, confessionals, 
+                        and bell tower where echoes of old prayers still linger.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 9 Hotspots</span>
+                        <span class="stat-item">⏱️ 11 min</span>
+                        <span class="stat-item">🎯 3 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('ghost-ship')">
+                <div class="location-preview">
+                    <div class="location-icon">🚢</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Phantom Vessel</div>
+                    <div class="location-description">
+                        Board the cursed ship that sails eternal seas. Explore the captain's quarters, 
+                        crew deck, and cargo hold filled with mysterious treasures.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 14 Hotspots</span>
+                        <span class="stat-item">⏱️ 18 min</span>
+                        <span class="stat-item">🎯 6 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('witch-hut')">
+                <div class="location-preview">
+                    <div class="location-icon">🧙‍♀️</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Witch's Hut</div>
+                    <div class="location-description">
+                        A mysterious dwelling deep in the swamp where a powerful witch once practiced 
+                        her craft. Discover magical artifacts and ancient spells.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 11 Hotspots</span>
+                        <span class="stat-item">⏱️ 13 min</span>
+                        <span class="stat-item">🎯 5 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('underground-catacombs')">
+                <div class="location-preview">
+                    <div class="location-icon">💀</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Underground Catacombs</div>
+                    <div class="location-description">
+                        Ancient burial chambers beneath the city where thousands of souls rest. 
+                        Navigate the bone-lined tunnels and discover dark secrets.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 15 Hotspots</span>
+                        <span class="stat-item">⏱️ 20 min</span>
+                        <span class="stat-item">🎯 7 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+
+            <div class="location-card" onclick="startTour('haunted-lighthouse')">
+                <div class="location-preview">
+                    <div class="location-icon">🗼</div>
+                </div>
+                <div class="location-info">
+                    <div class="location-name">Cursed Lighthouse</div>
+                    <div class="location-description">
+                        A lighthouse that guides ships to their doom on the rocky shore. 
+                        Climb the endless stairs and witness the graveyard of vessels below.
+                    </div>
+                    <div class="location-stats">
+                        <span class="stat-item">👻 18 Hotspots</span>
+                        <span class="stat-item">⏱️ 25 min</span>
+                        <span class="stat-item">🎯 8 Hidden</span>
+                    </div>
+                    <button class="tour-btn">Start Tour</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Virtual Tour Viewer -->
+    <div id="tourViewer" class="tour-viewer">
+        <div class="tour-controls">
+            <div class="tour-info">
+                <h3 id="currentTourName">Virtual Tour</h3>
+                <div class="tour-progress" id="tourProgress">Hotspots: 0/0 | Hidden: 0/0</div>
+            </div>
+            <div class="control-buttons">
+                <button class="control-btn" onclick="toggleFullscreen()">🔳 Fullscreen</button>
+                <button class="control-btn" onclick="toggleAudio()">🔊 Audio</button>
+                <button class="control-btn" onclick="toggleWeather()">🌧️ Weather</button>
+                <button class="control-btn" onclick="toggleLighting()">💡 Lighting</button>
+                <button class="control-btn" onclick="resetView()">🔄 Reset</button>
+                <button class="control-btn" onclick="exitTour()">❌ Exit</button>
+            </div>
+        </div>
+
+        <div class="panorama-viewer">
+            <canvas id="panoramaCanvas" class="panorama-canvas"></canvas>
+            <div id="hotspotsContainer" class="hotspots-container">
+                <!-- Hotspots will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotspot Modal -->
+    <div id="hotspotModal" class="hotspot-modal">
+        <button class="close-modal" onclick="closeHotspotModal()">&times;</button>
+        <h4 id="hotspotTitle">Hotspot Title</h4>
+        <p id="hotspotDescription">Hotspot description will appear here.</p>
+        <div id="hotspotActions">
+            <!-- Action buttons will be added dynamically -->
+        </div>
+    </div>
+
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/core/achievements.js"></script>
+    <script src="js/core/profile.js"></script>
+    <script src="js/tours/virtual-tour.js"></script>
+    <script>
+        // Initialize tours page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeToursPage();
+        });
+    </script>
+</body>
+</html>

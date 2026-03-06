@@ -119,15 +119,33 @@
       z-index: 0;
     }
 
-    .main-nav {
+    .site-header {
       position: fixed;
-      top: 20px;
+      top: 10px;
       left: 20px;
       right: 20px;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .logo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 180px;
+      height: auto;
+      filter: drop-shadow(0 0 6px #ff0000);
+      pointer-events: auto;
+    }
+
+    .main-nav {
+      display: flex;
       justify-content: center;
       gap: 15px;
-      z-index: 100;
+      pointer-events: auto;
     }
 
     .main-nav .nav-button {
@@ -159,21 +177,50 @@
     <source src="./skull.mp4" type="video/mp4">
   </video>
 
-  <div class="content">
+  <div class="content" style="margin-top: 40px;">
     <h1>Welcome to the Haunted Night</h1>
     <a href="events.html" class="cta-button">Enter If You Dare</a>
   </div>
 
-  <nav class="main-nav">
+  <header class="site-header">
+    <a href="creative.html" aria-label="Haunted Night Home">
+      <img src="./haunted-logo.svg" alt="Haunted Night" class="logo" />
+    </a>
+    <nav class="main-nav">
     <a href="creative.html" class="nav-button">HOME</a>
     <a href="events.html" class="nav-button">EVENTS</a>
     <a href="gallery.html" class="nav-button">GALLERY</a>
     <a href="contact.html" class="nav-button">RSVP</a>
     <a href="Game.html" class="nav-button">GAMES</a>
     <a href="Stories.html" class="nav-button">STORIES</a>
-  </nav>
+    <a href="seance.html" class="nav-button">SÉANCE</a>
+    <a href="audio-dramas.html" class="nav-button">AUDIO</a>
+    <a href="achievements.html" class="nav-button">ACHIEVEMENTS</a>
+    <a href="profile.html" class="nav-button">PROFILE</a>
+    <a href="login.html" class="nav-button horror-login-btn">LOGIN</a>
+    <a href="#" class="nav-button horror-logout-btn" onclick="logoutUser()" style="display: none;">LOGOUT</a>
+    <span class="nav-button horror-user-info" style="display: none; background: #ff0000; color: #000;"></span>
+    </nav>
+  </header>
 
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/auth.js"></script>
   <script>
+    // Logout function
+    async function logoutUser() {
+      if (confirm('Are you sure you want to leave the darkness?')) {
+        try {
+          await horrorAuth.logout();
+          alert('You have left the darkness... 👻');
+          window.location.reload();
+        } catch (error) {
+          console.error('Logout error:', error);
+          alert('Failed to leave the darkness 😱');
+        }
+      }
+    }
+
     // Jump scare after 10 seconds
     setTimeout(() => {
       const scream = new Audio('scream.mp3');
@@ -185,14 +232,14 @@
       jumpscare.style.transform = 'translate(-50%, -50%)';
       jumpscare.style.zIndex = '999';
       document.body.appendChild(jumpscare);
-      scream.play();
+      scream.play().catch(() => {}); // Ignore autoplay restrictions
       setTimeout(() => jumpscare.remove(), 1000);
     }, 10000);
 
     // Play ghost laugh on button hover
     document.querySelector('.cta-button').addEventListener('mouseover', () => {
       const laugh = new Audio('laugh.mp3');
-      laugh.play();
+      laugh.play().catch(() => {}); // Ignore autoplay restrictions
     });
 
   </script>

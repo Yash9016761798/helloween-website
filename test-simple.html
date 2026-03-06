@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - Horror Website</title>
+    <style>
+        body {
+            background: #000;
+            color: #ff0000;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 20px #ff0000;
+        }
+        .test-button {
+            background: #ff0000;
+            color: #000;
+            padding: 15px 30px;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .test-button:hover {
+            background: #cc0000;
+        }
+        .status {
+            margin: 20px;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎃 Horror Website Test Page</h1>
+    
+    <div class="status" id="status">
+        <h2>System Status:</h2>
+        <p id="jsStatus">JavaScript: <span style="color: #00ff00;">✓ Working</span></p>
+        <p id="authStatus">Auth System: <span id="authCheck">Checking...</span></p>
+        <p id="storageStatus">Storage System: <span id="storageCheck">Checking...</span></p>
+        <p id="utilsStatus">Utils System: <span id="utilsCheck">Checking...</span></p>
+    </div>
+
+    <div>
+        <button class="test-button" onclick="testAuth()">Test Authentication</button>
+        <button class="test-button" onclick="testStorage()">Test Storage</button>
+        <button class="test-button" onclick="testAudio()">Test Audio</button>
+    </div>
+
+    <div>
+        <h3>Quick Links:</h3>
+        <a href="creative.html" class="test-button">Go to Main Site</a>
+        <a href="login.html" class="test-button">Go to Login</a>
+        <a href="register.html" class="test-button">Go to Register</a>
+    </div>
+
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script>
+        // Check if systems are loaded
+        window.addEventListener('DOMContentLoaded', function() {
+            // Check Auth
+            if (typeof horrorAuth !== 'undefined') {
+                document.getElementById('authCheck').innerHTML = '<span style="color: #00ff00;">✓ Loaded</span>';
+            } else {
+                document.getElementById('authCheck').innerHTML = '<span style="color: #ff0000;">✗ Failed</span>';
+            }
+
+            // Check Storage
+            if (typeof horrorStorage !== 'undefined') {
+                document.getElementById('storageCheck').innerHTML = '<span style="color: #00ff00;">✓ Loaded</span>';
+            } else {
+                document.getElementById('storageCheck').innerHTML = '<span style="color: #ff0000;">✗ Failed</span>';
+            }
+
+            // Check Utils
+            if (typeof HorrorUtils !== 'undefined') {
+                document.getElementById('utilsCheck').innerHTML = '<span style="color: #00ff00;">✓ Loaded</span>';
+            } else {
+                document.getElementById('utilsCheck').innerHTML = '<span style="color: #ff0000;">✗ Failed</span>';
+            }
+        });
+
+        function testAuth() {
+            if (typeof horrorAuth !== 'undefined') {
+                alert('Auth System: Working!\nAuthenticated: ' + horrorAuth.isAuthenticated());
+            } else {
+                alert('Auth System: NOT LOADED!');
+            }
+        }
+
+        function testStorage() {
+            if (typeof horrorStorage !== 'undefined') {
+                alert('Storage System: Working!');
+            } else {
+                alert('Storage System: NOT LOADED!');
+            }
+        }
+
+        function testAudio() {
+            try {
+                const audio = new Audio('horror-394969.mp3');
+                audio.volume = 0.5;
+                audio.play().then(() => {
+                    alert('Audio Test: SUCCESS! Your audio file is working.');
+                }).catch((error) => {
+                    alert('Audio Test: FAILED!\nError: ' + error.message + '\n\nMake sure horror-394969.mp3 is in the root directory.');
+                });
+            } catch (error) {
+                alert('Audio Test: ERROR!\n' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter the Darkness - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/horror-enhancements.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(20%) sepia(50%) hue-rotate(180deg);
+        }
+
+        .login-container {
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: pulse-border 3s infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { 
+                border-color: #ff0000;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            }
+            50% { 
+                border-color: #cc0000;
+                box-shadow: 0 0 60px rgba(255, 0, 0, 0.8);
+            }
+        }
+
+        .login-title {
+            font-family: 'Nosifer', 'Creepster', cursive;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #660000;
+            border-radius: 8px;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .form-input::placeholder {
+            color: #666;
+            font-family: 'Creepster', cursive;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Creepster', cursive;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            box-shadow: 0 0 30px #ff0000;
+            transform: scale(1.02);
+        }
+
+        .login-button:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-link {
+            color: #ff0000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .form-link:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ff0000;
+            text-decoration: none;
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        .nav-button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .spinner {
+            border: 3px solid #333;
+            border-top: 3px solid #ff0000;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .login-title {
+                font-size: 2em;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .nav-button {
+                padding: 8px 15px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop>
+        <source src="./fog.mp4" type="video/mp4">
+    </video>
+
+    <!-- Navigation -->
+    <nav class="nav-buttons">
+        <a href="creative.html" class="nav-button">🏠 HOME</a>
+        <a href="events.html" class="nav-button">📅 EVENTS</a>
+        <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
+        <a href="Game.html" class="nav-button">🎮 GAMES</a>
+        <a href="Stories.html" class="nav-button">📚 STORIES</a>
+        <a href="register.html" class="nav-button">📝 REGISTER</a>
+    </nav>
+
+    <div class="login-container">
+        <h1 class="login-title">Enter the Darkness</h1>
+        
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Summoning your profile...</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email" class="form-label">👻 Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    placeholder="Enter your cursed email..."
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">🔒 Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    class="form-input" 
+                    placeholder="Enter your dark secret..."
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Enter the Realm
+            </button>
+        </form>
+
+        <div class="form-links">
+            <a href="register.html" class="form-link">👤 Create New Soul</a>
+            <span style="color: #666;">|</span>
+            <a href="#" class="form-link" onclick="forgotPassword()">🔮 Forgotten Secrets?</a>
+        </div>
+    </div>
+
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script>
+        // Login form handling
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginButton = document.getElementById('loginButton');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Reset messages
+            hideMessage(errorMessage);
+            hideMessage(successMessage);
+
+            // Validate inputs
+            if (!email || !password) {
+                showError('Please fill in all fields to enter the darkness...');
+                return;
+            }
+
+            // Show loading
+            loginButton.disabled = true;
+            loginButton.textContent = 'Summoning...';
+            loadingSpinner.style.display = 'block';
+
+            try {
+                // Attempt login
+                const result = await horrorAuth.login(email, password);
+                
+                if (result.success) {
+                    // Success
+                    showSuccess('Welcome back to the darkness! Redirecting...');
+                    
+                    // Redirect to profile after short delay
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 1500);
+                } else {
+                    throw new Error(result.error);
+                }
+
+            } catch (error) {
+                console.error('Login error:', error);
+                showError(error.message || 'Failed to enter the realm. The spirits reject you...');
+                
+                // Reset form
+                loginButton.disabled = false;
+                loginButton.textContent = 'Enter the Realm';
+                loadingSpinner.style.display = 'none';
+            }
+        });
+
+        // Utility functions
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => hideMessage(errorDiv), 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        function hideMessage(element) {
+            element.style.display = 'none';
+        }
+
+        function forgotPassword() {
+            showError('Contact the spirits at admin@hauntednight.com to recover your lost soul...');
+        }
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (horrorAuth && horrorAuth.isAuthenticated()) {
+                showSuccess('You are already in the realm! Redirecting...');
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1000);
+            }
+        });
+
+        // Add spooky sound effects
+        document.getElementById('email').addEventListener('focus', () => {
+            playSpookySound('whisper');
+        });
+
+        document.getElementById('password').addEventListener('focus', () => {
+            playSpookySound('creak');
+        });
+
+        function playSpookySound(type) {
+            try {
+                const audio = new Audio();
+                switch(type) {
+                    case 'whisper':
+                        // You can add actual sound files here
+                        break;
+                    case 'creak':
+                        // You can add actual sound files here
+                        break;
+                }
+                audio.volume = 0.3;
+                audio.play().catch(() => {}); // Ignore autoplay restrictions
+            } catch (error) {
+                // Ignore sound errors
+            }
+        }
+    </script>
+</body>
+</html>

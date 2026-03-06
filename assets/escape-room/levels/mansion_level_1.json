@@ -1,0 +1,166 @@
+{
+  "id": "mansion_level_1",
+  "name": "The Haunted Mansion",
+  "description": "Escape from the cursed mansion before the entity finds you",
+  "environment": {
+    "modelPath": "/assets/escape-room/models/mansion.glb",
+    "ambientLight": 0.2,
+    "fogColor": "#000000",
+    "fogDensity": 0.05
+  },
+  "player": {
+    "spawnPoint": { "x": 0, "y": 0, "z": 0 },
+    "spawnRotation": { "x": 0, "y": 0, "z": 0 }
+  },
+  "monster": {
+    "spawnPoint": { "x": 50, "y": 0, "z": 30 },
+    "waypoints": [
+      { "position": { "x": 50, "y": 0, "z": 30 }, "waitTime": 3 },
+      { "position": { "x": 30, "y": 0, "z": 30 }, "waitTime": 2 },
+      { "position": { "x": 30, "y": 0, "z": 10 }, "waitTime": 3 },
+      { "position": { "x": 50, "y": 0, "z": 10 }, "waitTime": 2 }
+    ],
+    "detectionRange": 15,
+    "patrolSpeed": 3,
+    "chaseSpeed": 7
+  },
+  "puzzles": [
+    {
+      "id": "puzzle_door_001",
+      "type": "key_lock",
+      "keyId": "key_001",
+      "doorId": "door_001",
+      "keyLocation": { "x": 15, "y": 1, "z": 8 }
+    },
+    {
+      "id": "puzzle_safe_001",
+      "type": "code",
+      "solution": "1408",
+      "location": { "x": 25, "y": 1.5, "z": 15 },
+      "hint": "The year the hotel opened"
+    },
+    {
+      "id": "puzzle_hidden_001",
+      "type": "hidden_object",
+      "requiredObjects": ["hidden_001", "hidden_002", "hidden_003"],
+      "reward": "key_002"
+    }
+  ],
+  "items": [
+    {
+      "id": "key_001",
+      "type": "key",
+      "name": "Rusty Key",
+      "icon": "🔑",
+      "position": { "x": 15, "y": 1, "z": 8 }
+    },
+    {
+      "id": "flashlight",
+      "type": "flashlight",
+      "name": "Flashlight",
+      "icon": "🔦",
+      "position": { "x": 2, "y": 1, "z": 2 }
+    },
+    {
+      "id": "note_001",
+      "type": "note",
+      "name": "Torn Note",
+      "icon": "📄",
+      "position": { "x": 20, "y": 1, "z": 12 },
+      "content": "The code is the year the mansion was built... 1408"
+    },
+    {
+      "id": "hidden_001",
+      "type": "hidden",
+      "name": "Ancient Coin",
+      "icon": "🪙",
+      "position": { "x": 12, "y": 0.5, "z": 5 }
+    },
+    {
+      "id": "hidden_002",
+      "type": "hidden",
+      "name": "Broken Locket",
+      "icon": "💍",
+      "position": { "x": 35, "y": 1.2, "z": 20 }
+    },
+    {
+      "id": "hidden_003",
+      "type": "hidden",
+      "name": "Old Photograph",
+      "icon": "🖼️",
+      "position": { "x": 45, "y": 1, "z": 25 }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door_001",
+      "position": { "x": 10, "y": 0, "z": 10 },
+      "rotation": { "x": 0, "y": 1.57, "z": 0 },
+      "locked": true,
+      "keyId": "key_001"
+    },
+    {
+      "id": "door_002",
+      "position": { "x": 40, "y": 0, "z": 20 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "locked": false,
+      "keyId": null
+    },
+    {
+      "id": "exit_door",
+      "position": { "x": 60, "y": 0, "z": 40 },
+      "rotation": { "x": 0, "y": 3.14, "z": 0 },
+      "locked": true,
+      "requiresPuzzles": ["puzzle_door_001", "puzzle_safe_001", "puzzle_hidden_001"]
+    }
+  ],
+  "lights": [
+    {
+      "type": "point",
+      "position": { "x": 10, "y": 3, "z": 10 },
+      "color": "#ffaa66",
+      "intensity": 0.5,
+      "distance": 20,
+      "flicker": true
+    },
+    {
+      "type": "point",
+      "position": { "x": 30, "y": 3, "z": 20 },
+      "color": "#ffaa66",
+      "intensity": 0.3,
+      "distance": 15,
+      "flicker": false
+    },
+    {
+      "type": "point",
+      "position": { "x": 50, "y": 3, "z": 30 },
+      "color": "#ff6666",
+      "intensity": 0.4,
+      "distance": 18,
+      "flicker": true
+    }
+  ],
+  "audio": {
+    "ambient": [
+      "wind_howling.mp3",
+      "creaking_wood.mp3",
+      "distant_whispers.mp3"
+    ],
+    "jumpScares": [
+      {
+        "id": "scare_001",
+        "trigger": { "x": 15, "y": 0, "z": 15 },
+        "radius": 2,
+        "audio": "scare_01.mp3",
+        "visual": "ghost_flash"
+      },
+      {
+        "id": "scare_002",
+        "trigger": { "x": 35, "y": 0, "z": 25 },
+        "radius": 2,
+        "audio": "scare_02.mp3",
+        "visual": "shadow_figure"
+      }
+    ]
+  }
+}

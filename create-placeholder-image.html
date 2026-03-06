@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Placeholder Phone Image</title>
+</head>
+<body>
+    <canvas id="canvas" width="1920" height="1080" style="border: 1px solid #000;"></canvas>
+    <br>
+    <button onclick="downloadImage()">Download as phone-call-image.jpg</button>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create a dark, atmospheric phone call themed background
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, '#0a0a0a');
+        gradient.addColorStop(0.3, '#1a1a2e');
+        gradient.addColorStop(0.7, '#16213e');
+        gradient.addColorStop(1, '#0f0f23');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Add some atmospheric elements
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        for (let i = 0; i < 50; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const radius = Math.random() * 3;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        // Add phone silhouette
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        const phoneX = canvas.width * 0.7;
+        const phoneY = canvas.height * 0.3;
+        const phoneWidth = 200;
+        const phoneHeight = 350;
+        
+        // Phone body
+        ctx.fillRect(phoneX, phoneY, phoneWidth, phoneHeight);
+        
+        // Phone screen
+        ctx.fillStyle = 'rgba(0, 100, 200, 0.1)';
+        ctx.fillRect(phoneX + 20, phoneY + 50, phoneWidth - 40, phoneHeight - 100);
+        
+        // Add some text elements
+        ctx.fillStyle = 'rgba(255, 0, 0, 0.3)';
+        ctx.font = '48px Arial';
+        ctx.fillText('3:17 AM', phoneX + 30, phoneY + 120);
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.font = '24px Arial';
+        ctx.fillText('Jessica', phoneX + 30, phoneY + 160);
+        ctx.fillText('Help me...', phoneX + 30, phoneY + 200);
+        
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'phone-call-image.jpg';
+            link.href = canvas.toDataURL('image/jpeg', 0.8);
+            link.click();
+        }
+    </script>
+</body>
+</html>

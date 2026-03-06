@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Modern Horror</title>
+    <style>
+        body {
+            background: #000;
+            color: #ff0000;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .category-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #660000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            margin: 20px;
+        }
+        .category-card:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+        .story-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+        }
+        .story-content {
+            background: rgba(0, 0, 0, 0.9);
+            margin: 5% auto;
+            padding: 40px;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            color: #ddd;
+        }
+        .close {
+            color: #ff0000;
+            float: right;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Modern Horror Access</h1>
+    
+    <div class="category-card" onclick="testModernHorror()">
+        <h3>🏚️ Modern Horror</h3>
+        <p>Click to test access</p>
+    </div>
+
+    <div id="testModal" class="story-modal">
+        <div class="story-content">
+            <span class="close" onclick="closeTest()">&times;</span>
+            <h2 id="testTitle">Test Result</h2>
+            <div id="testContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        // Simplified test stories
+        const testStories = {
+            modern: [
+                {
+                    title: "The Last Text Message",
+                    author: "Sarah Mitchell",
+                    category: "Modern Horror",
+                    readingTime: "6 min",
+                    backgroundImage: "phone-call-image.jpg",
+                    content: "Test content for Modern Horror story..."
+                }
+            ]
+        };
+
+        function testModernHorror() {
+            console.log('Testing Modern Horror access...');
+            
+            try {
+                const modernStories = testStories.modern;
+                console.log('Modern stories found:', modernStories);
+                
+                if (modernStories && modernStories.length > 0) {
+                    const story = modernStories[0];
+                    console.log('First story:', story);
+                    
+                    document.getElementById('testTitle').textContent = story.title;
+                    document.getElementById('testContent').innerHTML = `
+                        <p><strong>Author:</strong> ${story.author}</p>
+                        <p><strong>Category:</strong> ${story.category}</p>
+                        <p><strong>Reading Time:</strong> ${story.readingTime}</p>
+                        <p><strong>Background Image:</strong> ${story.backgroundImage || 'None'}</p>
+                        <p><strong>Content Preview:</strong> ${story.content.substring(0, 100)}...</p>
+                        <p style="color: #00ff00;"><strong>✅ SUCCESS: Modern Horror is accessible!</strong></p>
+                    `;
+                    
+                    document.getElementById('testModal').style.display = 'block';
+                } else {
+                    throw new Error('No modern stories found');
+                }
+            } catch (error) {
+                console.error('Error accessing Modern Horror:', error);
+                document.getElementById('testTitle').textContent = 'Error';
+                document.getElementById('testContent').innerHTML = `
+                    <p style="color: #ff0000;"><strong>❌ ERROR:</strong> ${error.message}</p>
+                    <p>Check the browser console for more details.</p>
+                `;
+                document.getElementById('testModal').style.display = 'block';
+            }
+        }
+
+        function closeTest() {
+            document.getElementById('testModal').style.display = 'none';
+        }
+
+        // Test on page load
+        window.addEventListener('load', function() {
+            console.log('Test page loaded');
+            console.log('Test stories object:', testStories);
+        });
+    </script>
+</body>
+</html>

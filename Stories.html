@@ -414,6 +414,75 @@
             50% { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
         }
 
+        /* Comic-specific styles */
+        .comic-preview {
+            background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .comic-preview h4 {
+            color: #ff0000;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .comic-preview p {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .comic-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .comic-feature {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #660000;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .comic-feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .comic-feature-text {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        /* Enhanced category card for comics */
+        .category-card:nth-child(4) {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(25, 0, 0, 0.8));
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .category-card:nth-child(4):hover {
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            transform: scale(1.05) rotateY(5deg) rotateZ(1deg);
+        }
+
+        .category-card:nth-child(4) h3 {
+            background: linear-gradient(45deg, #ff0000, #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+        }
+
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .header h1 {
@@ -433,6 +502,10 @@
             .story-controls {
                 flex-direction: column;
                 gap: 15px;
+            }
+
+            .comic-features {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -454,6 +527,9 @@
             <a href="gallery.html" class="nav-button">🖼️ GALLERY</a>
             <a href="contact.html" class="nav-button">📞 RSVP</a>
             <a href="Game.html" class="nav-button">🎮 GAMES</a>
+            <a href="seance.html" class="nav-button">🔮 SÉANCE</a>
+            <a href="audio-dramas.html" class="nav-button">🎧 AUDIO</a>
+            <a href="achievements.html" class="nav-button">🏆 ACHIEVEMENTS</a>
         </div>
     </div>
 
@@ -475,6 +551,12 @@
                 <h3>🎮 Interactive</h3>
                 <p>Choose your own adventure horror stories</p>
                 <div class="story-count">3 Stories</div>
+            </div>
+            
+            <div class="category-card" onclick="openStory('comics')">
+                <h3>📚 Horror Comics</h3>
+                <p>Visual horror stories with stunning artwork and chilling narratives</p>
+                <div class="story-count">1 Comic</div>
             </div>
             
             <div class="category-card" onclick="openStory('user')">
@@ -596,6 +678,29 @@ As I descended the stairs, my phone buzzed again. Another message from Jessica: 
                     ]
                 }
             ],
+            comics: [
+                {
+                    title: "The Last Night of the Lady",
+                    author: "Horror Comics Studio",
+                    category: "Horror Comics",
+                    readingTime: "15 min",
+                    content: `A haunting visual story about Alex and Sam who venture into an abandoned house on a stormy night. What they discover inside will change their lives forever.
+
+This is an interactive comic experience featuring:
+• Stunning visual artwork
+• Atmospheric storytelling
+• Multiple pages of horror narrative
+• Immersive character dialogue
+• Spine-chilling plot twists
+
+The story follows two friends as they explore a mysterious abandoned house, uncovering the dark secrets of a beautiful woman whose portrait hangs in the shadows. Her story is one of mystery, tragedy, and supernatural terror.
+
+Experience the full comic by clicking the "Read Comic" button below.`,
+                    interactive: false,
+                    isComic: true,
+                    comicUrl: "comic-standalone.html"
+                }
+            ],
             user: [
                 {
                     title: "The Elevator",
@@ -628,6 +733,35 @@ I'm still in here. The elevator stopped at floor 47, and the doors won't open. T
         document.addEventListener('DOMContentLoaded', function() {
             createParticles();
             setupAudioControls();
+            
+            // Add special effects for comic category
+            const comicCard = document.querySelector('.category-card:nth-child(4)');
+            if (comicCard) {
+                comicCard.addEventListener('mouseenter', function() {
+                    // Play special comic sound
+                    try {
+                        const comicSound = new Audio('comic-page.mp3');
+                        comicSound.volume = 0.3;
+                        comicSound.play().catch(() => {});
+                    } catch (error) {
+                        // Fallback: create a page-turn sound effect
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                        oscillator.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.3);
+                        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }
+                });
+            }
         });
 
         // Create floating particles
@@ -668,7 +802,19 @@ I'm still in here. The elevator stopped at floor 47, and the doors won't open. T
             
             let content = story.content;
             
-            if (story.interactive && story.choices) {
+            // Check if this is a comic story
+            if (story.isComic) {
+                content += `
+                    <div class="interactive-element">
+                        <h4>🎨 Interactive Comic Experience</h4>
+                        <p>This is a visual horror comic with stunning artwork and immersive storytelling.</p>
+                        <div class="choice-buttons">
+                            <button class="choice-btn" onclick="openComic('${story.comicUrl}')">📖 Read Full Comic</button>
+                            <button class="choice-btn" onclick="openComicInNewTab('${story.comicUrl}')">🔗 Open in New Tab</button>
+                        </div>
+                    </div>
+                `;
+            } else if (story.interactive && story.choices) {
                 content += '<div class="interactive-element"><h4>Make Your Choice:</h4><div class="choice-buttons">';
                 story.choices.forEach((choice, index) => {
                     content += `<button class="choice-btn" onclick="makeChoice(${index})">${choice.text}</button>`;
@@ -778,15 +924,55 @@ I'm still in here. The elevator stopped at floor 47, and the doors won't open. T
         function toggleAudio() {
             if (isAudioPlaying) {
                 stopAllAudio();
+                document.getElementById('audioBtn').textContent = '🔇 Audio';
             } else {
                 playAmbientSound();
+                document.getElementById('audioBtn').textContent = '🔊 Audio';
             }
         }
 
-        // Keyboard controls
-        document.addEventListener('keydown', function(e) {
-            if (document.getElementById('storyModal').style.display === 'block') {
-                switch(e.key) {
+        // Comic functions
+        function openComic(comicUrl) {
+            // Create a modal for the comic
+            const comicModal = document.createElement('div');
+            comicModal.className = 'story-modal';
+            comicModal.style.display = 'block';
+            comicModal.style.zIndex = '10001';
+            comicModal.innerHTML = `
+                <div class="story-content" style="width: 95%; max-width: 1200px; height: 90vh;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h2 style="color: #ff0000; text-align: center; margin-bottom: 20px;">📚 The Last Night of the Lady</h2>
+                    <iframe 
+                        src="${comicUrl}" 
+                        style="width: 100%; height: calc(100% - 60px); border: 2px solid #ff0000; border-radius: 10px; background: #000;"
+                        frameborder="0">
+                    </iframe>
+                </div>
+            `;
+            document.body.appendChild(comicModal);
+            
+            // Play comic opening sound
+            HorrorUtils.playSound('page-turn', 0.4);
+        }
+
+        function openComicInNewTab(comicUrl) {
+            window.open(comicUrl, '_blank');
+            HorrorUtils.showNotification('Comic opened in new tab!', 'info', 2000);
+        }
+
+        // Close story modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('storyModal');
+            if (event.target === modal) {
+                closeStory();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            const modal = document.getElementById('storyModal');
+            if (modal.style.display === 'block') {
+                switch(event.key) {
                     case 'Escape':
                         closeStory();
                         break;
@@ -796,13 +982,85 @@ I'm still in here. The elevator stopped at floor 47, and the doors won't open. T
                     case 'ArrowRight':
                         nextStory();
                         break;
-                    case ' ':
-                        e.preventDefault();
-                        toggleAudio();
-                        break;
                 }
             }
         });
+
+        // Initialize horror effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add horror notification styles if not present
+            if (!document.getElementById('horror-notification-styles')) {
+                const notificationStyles = document.createElement('style');
+                notificationStyles.id = 'horror-notification-styles';
+                notificationStyles.textContent = `
+                    .horror-notifications-container {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 10000;
+                        pointer-events: none;
+                    }
+                    
+                    .horror-notification {
+                        background: rgba(0, 0, 0, 0.9);
+                        border: 2px solid #ff0000;
+                        border-radius: 8px;
+                        margin-bottom: 10px;
+                        opacity: 0;
+                        transform: translateX(100%);
+                        transition: all 0.3s ease;
+                        pointer-events: auto;
+                        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+                    }
+                    
+                    .horror-notification-show {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                    
+                    .horror-notification-content {
+                        display: flex;
+                        align-items: center;
+                        padding: 12px 16px;
+                        color: #fff;
+                        font-family: 'Creepster', cursive;
+                    }
+                    
+                    .horror-notification-icon {
+                        margin-right: 10px;
+                        font-size: 1.2em;
+                        color: #ff0000;
+                    }
+                    
+                    .horror-notification-message {
+                        flex: 1;
+                        font-size: 0.9em;
+                    }
+                    
+                    .horror-notification-close {
+                        background: none;
+                        border: none;
+                        color: #ff0000;
+                        font-size: 1.2em;
+                        cursor: pointer;
+                        margin-left: 10px;
+                        padding: 0;
+                        width: 20px;
+                        height: 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    
+                    .horror-notification-close:hover {
+                        color: #fff;
+                        text-shadow: 0 0 10px #ff0000;
+                    }
+                `;
+                document.head.appendChild(notificationStyles);
+            }
+        });
+
     </script>
 </body>
 </html>
